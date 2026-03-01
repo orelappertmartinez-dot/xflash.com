@@ -1,0 +1,247 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #05061a;
+      --text: #ffffff;
+      --btn-border: rgba(255,255,255,0.7);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ---- STARFIELD ---- */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .stars canvas { width: 100%; height: 100%; }
+
+    /* ---- SECTIONS ---- */
+    section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- HOME ---- */
+    #home .content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 1100px;
+      gap: 60px;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .logo {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      align-self: flex-start;
+      margin-left: 10px;
+    }
+
+    .avatar-ring {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #1a1a2e, #000000);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+
+    .avatar-ring svg {
+      width: 230px;
+      opacity: 0.95;
+      margin-bottom: -10px;
+      filter: grayscale(1) contrast(1.1);
+    }
+
+    .socials {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .socials a {
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+      opacity: 0.8;
+    }
+    .socials a:hover { transform: scale(1.2); opacity: 1; }
+
+    .socials svg { width: 28px; height: 28px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---- NAV BUTTONS ---- */
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .nav-btn {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px 40px;
+      border: 1.5px solid var(--btn-border);
+      background: transparent;
+      color: white;
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-btn:hover::after { transform: scaleX(1); }
+    .nav-btn:hover { color: #05061a; transform: translateY(-2px); }
+
+    /* underline style for "about me" */
+    .nav-btn.underlined { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ---- ABOUT PAGE ---- */
+    #about {
+      background: transparent;
+    }
+
+    #about .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 85%;
+      max-width: 900px;
+      gap: 50px;
+    }
+
+    #about .avatar-ring {
+      width: 220px;
+      height: 220px;
+    }
+    #about .avatar-ring svg { width: 175px; }
+
+    .about-text {
+      font-size: clamp(0.85rem, 1.6vw, 1rem);
+      line-height: 2;
+      letter-spacing: 0.3px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 400;
+    }
+
+    .about-text p { margin-bottom: 1.2em; }
+    .about-text p:last-child { margin-bottom: 0; font-weight: 700; }
+
+    /* ---- COLABS PAGE ---- */
+    #colabs .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      width: 85%;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    #colabs h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 16px;
+    }
+
+    .colab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .colab-card {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 28px 20px;
+      transition: border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .colab-card:hover {
+      border-color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .colab-card .handle {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .colab-card .platform {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ---- FADE IN ANIMATION ---- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.7s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.25s; }
+    .fade-in:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in:nth-child(4) { animation-delay: 0.55s; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 700px) {
+      #home .content { flex-direction: column; text-align: center; }
+      .logo { align-self: center; }
+      .nav-buttons { width: 100%; }
+      .nav-btn { max-width: 100%; }
+    }
